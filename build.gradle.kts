@@ -119,14 +119,19 @@ subprojects {
     }
 }
 
-// Patch rebuild tasks stage their output in the same root Git index.
-abstract class PatchIndexLock : org.gradle.api.services.BuildService<org.gradle.api.services.BuildServiceParameters.None>
+// paperweight's patch rebuild tasks stage their regenerated patches with `git add` in this repository. Gradle runs
+// them in parallel, and concurrent `git add` calls fail on .git/index.lock, so they share a single-use lock.
+abstract class RootGitIndexLock : BuildService<BuildServiceParameters.None>
 
-val patchIndexLock = gradle.sharedServices.registerIfAbsent("patchIndexLock", PatchIndexLock::class) {
-    maxParallelUsages.set(1)
+val rootGitIndexLock = gradle.sharedServices.registerIfAbsent("rootGitIndexLock", RootGitIndexLock::class) {
+    maxParallelUsages = 1
 }
+
 allprojects {
-    tasks.matching { it.name.startsWith("rebuild") && it.name.endsWith("Patches") }.configureEach {
-        usesService(patchIndexLock)
+    tasks.withType<io.papermc.paperweight.core.tasks.patching.RebuildFilePatches>().configureEach {
+        usesService(rootGitIndexLock)
+    }
+    tasks.withType<io.papermc.paperweight.tasks.RebuildGitPatches>().configureEach {
+        usesService(rootGitIndexLock)
     }
 }
