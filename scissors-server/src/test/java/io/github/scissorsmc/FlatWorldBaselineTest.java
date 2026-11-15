@@ -5,11 +5,10 @@ import com.infernalsuite.asp.api.world.SlimeFlatWorldProfile;
 import com.infernalsuite.asp.api.world.SlimeWorld;
 import com.infernalsuite.asp.level.FlatWorldGenerator;
 import com.infernalsuite.asp.serialization.slime.ChunkPruner;
-import java.util.List;
 import java.util.EnumMap;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.levelgen.Heightmap;
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.ChunkPos;
@@ -20,18 +19,19 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.PalettedContainerFactory;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.bukkit.support.RegistryHelper;
 import org.bukkit.support.environment.VanillaFeature;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @VanillaFeature
@@ -155,7 +155,7 @@ class FlatWorldBaselineTest {
         }
         LevelChunk chunk = mock(LevelChunk.class);
         when(chunk.getPos()).thenReturn(new ChunkPos(chunkX, chunkZ));
-        when(chunk.getSections()).thenReturn(new LevelChunkSection[]{section});
+        when(chunk.getSections()).thenReturn(new LevelChunkSection[] {section});
         when(chunk.getMinY()).thenReturn(-64);
         when(chunk.getHeight()).thenReturn(16);
         when(chunk.getHighestSectionPosition()).thenReturn(-64);
