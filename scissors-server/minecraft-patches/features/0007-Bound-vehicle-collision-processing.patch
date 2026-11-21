@@ -215,10 +215,10 @@ index 11d4f2d5caba52b492b8e130faa4701f3980b0f1..3506f5058a35b8ed561f4f86dcc390a6
          } else {
              entities = ((ChunkSystemEntityGetter)world).moonrise$getHardCollidingEntities(entity, aabb, predicate);
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index ca3e75acb023ee7ca48c34da271911cfb648fdc0..d0ecc2db0143b8f040372d54a50c29e2f0471c3b 100644
+index 40580ff5a1aff930f31e7f2f71e9d392e8ac5f9c..4164c63012975a43cd520e21c5930c0eeb546c4e 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -1713,7 +1713,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1714,7 +1714,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              }
              // CraftBukkit end
  

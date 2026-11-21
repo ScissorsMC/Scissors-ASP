@@ -1,5 +1,7 @@
+import io.papermc.paperweight.core.tasks.CheckoutRepo
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
+import org.gradle.process.ExecOperations
 
 plugins {
     id("io.papermc.paperweight.patcher") version "2.0.0-beta.24"
@@ -75,6 +77,33 @@ paperweight {
             excludes = setOf("build.gradle.kts")
             patchesDir = file("scissors-server/asp-core-patches")
             outputDir = file("asp-core")
+        }
+    }
+}
+
+// Rebase ASP's server build patch for Paper's Checkstyle changes.
+interface AspPatchServices {
+    @get:Inject
+    val exec: ExecOperations
+}
+
+val aspPatchServices = objects.newInstance<AspPatchServices>()
+val aspCheckstylePatch = layout.projectDirectory.file("build-data/asp-checkstyle.patch")
+tasks.withType<CheckoutRepo>().configureEach {
+    if (name == "checkoutAspaperRepo") {
+        val patch = aspCheckstylePatch.asFile
+        val execOperations = aspPatchServices.exec
+        val checkout = outputDir
+        inputs.file(patch)
+        doLast {
+            execOperations.exec {
+                workingDir(checkout.get().asFile)
+                commandLine(
+                    "git", "apply", "--whitespace=nowarn",
+                    "--include=aspaper-server/build.gradle.kts.patch",
+                    patch.absolutePath
+                )
+            }
         }
     }
 }

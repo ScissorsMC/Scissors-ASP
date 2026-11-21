@@ -25,10 +25,10 @@
 +    }
 +
 +    activeFork = scissors
+ }
  
- //    updatingMinecraft {
- //        oldPaperCommit = "7e80cef5198561d0db53406127e5b8bc7af51577"
-@@ -101,6 +_,9 @@
+ tasks.generateDevelopmentBundle {
+@@ -97,6 +_,9 @@
      main {
          java { srcDir("../paper-server/src/main/java") }
          resources { srcDir("../paper-server/src/main/resources") }
@@ -38,7 +38,7 @@
      }
      test {
          java { srcDir("../paper-server/src/test/java") }
-@@ -132,7 +_,7 @@
+@@ -128,7 +_,7 @@
  }
  
  dependencies {
@@ -47,7 +47,7 @@
      implementation(project(":core")) //ASP
      implementation(platform("ca.spottedleaf.leafpile:bom:1.3.2"))
      implementation("ca.spottedleaf.leafpile:common")
-@@ -198,18 +_,19 @@
+@@ -194,18 +_,19 @@
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",
@@ -72,7 +72,7 @@
          )
          for (tld in setOf("net", "com", "org")) {
              attributes("$tld/bukkit", "Sealed" to true)
-@@ -366,7 +_,7 @@
+@@ -362,7 +_,7 @@
  }
  
  fill {
