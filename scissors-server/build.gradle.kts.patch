@@ -45,7 +45,7 @@
 -    implementation(project(":aspaper-api")) //ASP
 +    implementation(project(":scissors-api")) // Scissors-ASP
      implementation(project(":core")) //ASP
-     implementation(platform("ca.spottedleaf.leafpile:bom:1.3.2"))
+     implementation(platform("ca.spottedleaf.leafpile:bom:1.3.3"))
      implementation("ca.spottedleaf.leafpile:common")
 @@ -194,18 +_,19 @@
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
