@@ -164,6 +164,8 @@ Treat an ASP update as a patch rebase, not a dependency bump.
    `gradle.properties`. Do not guess these values. When ASP compiles its slime modules against an older Paper API
    build than its `paperRef`, the build here can fail on API methods ASP has not implemented yet; port ASP's fix as a
    Scissors patch and drop it once the pinned ASP commit contains it.
+   Move `.github/workflows/release-<old>.yaml` to `release-<new>.yaml` as its header describes; the release workflow
+   refuses to publish when its file name does not match `mcVersion`.
 4. Compare the target ASP root build files, `gradle/libs.versions.toml`, buildSrc conventions, Gradle wrapper,
    Java/toolchain requirements, and paperweight configuration with this repository. Port only changes required to
    build the new target; retain Scissors project names, group, branding, repositories, and owned build behavior. In
