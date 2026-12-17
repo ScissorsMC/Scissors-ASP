@@ -160,6 +160,8 @@ Treat an ASP update as a patch rebase, not a dependency bump.
 3. Copy the `version` property from the target ASP `gradle.properties` into `paperApiVersion`. If the target commit
    changes Minecraft versions, also copy `mcVersion` and `apiVersion` from the target ASP `gradle.properties`. Do not
    guess these values.
+   Move `.github/workflows/release-<old>.yaml` to `release-<new>.yaml` as its header describes; the release workflow
+   refuses to publish when its file name does not match `mcVersion`.
 4. Compare the target ASP root build files, `gradle/libs.versions.toml`, buildSrc conventions, Gradle wrapper,
    Java/toolchain requirements, and paperweight configuration with this repository. Port only changes required to
    build the new target; retain Scissors project names, group, branding, repositories, and owned build behavior. In
